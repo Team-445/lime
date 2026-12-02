@@ -97,14 +97,15 @@ namespace lime
 			SDL_GL_SetAttribute(SDL_GL_BLUE_SIZE, 5);
 		}
 
-		sdlWindow = SDL_CreateWindow(title, width, height, sdlWindowFlags);
+		float scale = SDL_GetDisplayContentScale(SDL_GetPrimaryDisplay());
+		sdlWindow = SDL_CreateWindow(title, (int)(width * scale), (int)(height * scale), sdlWindowFlags);
 
 		if (!sdlWindow && (flags & (WINDOW_FLAG_ANTIALIASING_2X | WINDOW_FLAG_ANTIALIASING_4X | WINDOW_FLAG_ANTIALIASING_8X)))
 		{
 			SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS, false);
 			SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES, 0);
 
-			sdlWindow = SDL_CreateWindow(title, width, height, sdlWindowFlags);
+			sdlWindow = SDL_CreateWindow(title, (int)(width * scale), (int)(height * scale), sdlWindowFlags);
 		}
 
 		if (!sdlWindow)
